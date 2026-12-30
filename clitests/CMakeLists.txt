@@ -300,6 +300,7 @@ set(CASELIST
     tests/create/fewer_components_png.json
     tests/create/generate_mipmap.json
     tests/create/help.json
+    tests/create/large_texture_warning.json
     tests/create/image_slices.json
     tests/create/image_slices_list_names.json
     tests/create/image_slices_list_paths.json

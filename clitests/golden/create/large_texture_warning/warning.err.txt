@@ -1,0 +1,2 @@
+`^`ktx create warning: Texture dimension 16385 exceeds 16384 texels; some GPUs may not support this texture.
+`$`

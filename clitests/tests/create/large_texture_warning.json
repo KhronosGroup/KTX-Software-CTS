@@ -1,0 +1,93 @@
+{
+    "description": "Test the portability warning for large textures and its opt-out. The same binary reference is used with and without the flag.",
+    "command": "ktx create --testrun --raw --format R8_UNORM --width ${subcase[width]} --height ${subcase[height]} ${subcase[flag]} input/raw/raw_R8_UNORM_large_${subcase[size]}.raw -",
+    "status": 0,
+    "stdout": "golden/create/large_texture_warning/${subcase[golden]}.ktx2",
+    "stdoutBinary": true,
+    "stderr": "golden/create/large_texture_warning/${subcase[stderr]}.err.txt",
+    "args": {
+        "subcase": [
+            {
+                "id": "boundary_default",
+                "golden": "boundary",
+                "width": 16384,
+                "height": 1,
+                "size": 16384,
+                "flag": "",
+                "stderr": "empty"
+            },
+            {
+                "id": "boundary_suppressed",
+                "golden": "boundary",
+                "width": 16384,
+                "height": 1,
+                "size": 16384,
+                "flag": "--no-warn-on-large-textures",
+                "stderr": "empty"
+            },
+            {
+                "id": "boundary_explicit_false",
+                "golden": "boundary",
+                "width": 16384,
+                "height": 1,
+                "size": 16384,
+                "flag": "--no-warn-on-large-textures=false",
+                "stderr": "empty"
+            },
+            {
+                "id": "width_default",
+                "golden": "width",
+                "width": 16385,
+                "height": 1,
+                "size": 16385,
+                "flag": "",
+                "stderr": "warning"
+            },
+            {
+                "id": "width_suppressed",
+                "golden": "width",
+                "width": 16385,
+                "height": 1,
+                "size": 16385,
+                "flag": "--no-warn-on-large-textures",
+                "stderr": "empty"
+            },
+            {
+                "id": "width_explicit_false",
+                "golden": "width",
+                "width": 16385,
+                "height": 1,
+                "size": 16385,
+                "flag": "--no-warn-on-large-textures=false",
+                "stderr": "warning"
+            },
+            {
+                "id": "height_default",
+                "golden": "height",
+                "width": 1,
+                "height": 16385,
+                "size": 16385,
+                "flag": "",
+                "stderr": "warning"
+            },
+            {
+                "id": "height_suppressed",
+                "golden": "height",
+                "width": 1,
+                "height": 16385,
+                "size": 16385,
+                "flag": "--no-warn-on-large-textures",
+                "stderr": "empty"
+            },
+            {
+                "id": "height_explicit_false",
+                "golden": "height",
+                "width": 1,
+                "height": 16385,
+                "size": 16385,
+                "flag": "--no-warn-on-large-textures=false",
+                "stderr": "warning"
+            }
+        ]
+    }
+}
