@@ -1,0 +1,16 @@
+{
+    "description": "Test create rejection of unsupported EXR channel layouts and mismatched premultiplication.",
+    "command": "ktx create --testrun ${subcase[flags]} output/create/exr_channel_errors/${subcase[id]}.ktx2",
+    "status": "${subcase[rc]}",
+    "stdout": "golden/create/exr_channel_errors/empty.out.txt",
+    "stderr": "golden/create/exr_channel_errors/${subcase[id]}.err.txt",
+    "args": {
+        "subcase": [
+            { "rc": 4, "id": "z_only", "flags": "--format R32_SFLOAT input/exr/channels_Z_only_4x4.exr" },
+            { "rc": 4, "id": "xyz", "flags": "--format R32G32B32_SFLOAT input/exr/channels_XYZ_4x4.exr" },
+            { "rc": 4, "id": "y_ry_by", "flags": "--format R16G16B16_SFLOAT input/exr/channels_YRYBY_4x4.exr" },
+            { "rc": 4, "id": "rgb_ar_ag_ab", "flags": "--format R16G16B16A16_SFLOAT input/exr/channels_RGB_ARAGAB_4x4.exr" },
+            { "rc": 3, "id": "mismatched_premultiply", "flags": "--layers 2 --format R16G16B16A16_SFLOAT input/exr/basic_RGBA_HALF_HDR_16x16.exr input/exr/basic_RGB_HALF_HDR_16x16.exr" }
+        ]
+    }
+}

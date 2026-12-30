@@ -1,0 +1,2 @@
+ktx create warning: Input image "input/exr/basic_RGB_HALF_HDR_16x16.exr" has a different component count than the first image.
+ktx create fatal: Input image "input/exr/basic_RGB_HALF_HDR_16x16.exr" has different alpha premultiplication (straight) than the first image (premultiplied). Use --premultiply-alpha to premultiply non-premultiplied inputs.

@@ -296,6 +296,9 @@ set(CASELIST
     tests/create/encode_uastc_params.json
     tests/create/encode_uastc_hdr4x4_params.json
     tests/create/encode_uastc_hdr6x6i_params.json
+    tests/create/exr_channel_errors.json
+    tests/create/exr_luminance.json
+    tests/create/exr_premultiply_alpha.json
     tests/create/fewer_components_exr.json
     tests/create/fewer_components_png.json
     tests/create/generate_mipmap.json

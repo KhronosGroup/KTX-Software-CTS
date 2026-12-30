@@ -1,0 +1,55 @@
+{
+    "description": "Test create premultiplied alpha propagation and --premultiply-alpha handling for EXR inputs.",
+    "command": "ktx create --testrun ${subcase[flags]} output/create/exr_premultiply_alpha/${subcase[out]}.ktx2",
+    "status": 0,
+    "stderr": "golden/create/exr_premultiply_alpha/${subcase[err]}.err.txt",
+    "outputs": {
+        "output/create/exr_premultiply_alpha/${subcase[out]}.ktx2": "golden/create/exr_premultiply_alpha/${subcase[golden]}.ktx2"
+    },
+    "args": {
+        "subcase": [
+            {
+                "flags": "--format R16G16B16A16_SFLOAT input/exr/basic_RGBA_HALF_HDR_16x16.exr",
+                "out": "RGBA_HALF_implicit",
+                "golden": "RGBA_HALF_premultiplied",
+                "err": "empty"
+            },
+            {
+                "flags": "--format R16G16B16A16_SFLOAT --premultiply-alpha input/exr/basic_RGBA_HALF_HDR_16x16.exr",
+                "out": "RGBA_HALF_explicit_flag",
+                "golden": "RGBA_HALF_premultiplied",
+                "err": "warn_RGBA_HALF"
+            },
+            {
+                "flags": "--format R32G32B32A32_SFLOAT input/exr/basic_YA_FLOAT_HDR_16x16.exr",
+                "out": "YA_FLOAT_implicit",
+                "golden": "YA_FLOAT_premultiplied",
+                "err": "empty"
+            },
+            {
+                "flags": "--format R32G32B32A32_SFLOAT --premultiply-alpha input/exr/basic_YA_FLOAT_HDR_16x16.exr",
+                "out": "YA_FLOAT_explicit_flag",
+                "golden": "YA_FLOAT_premultiplied",
+                "err": "warn_YA_FLOAT"
+            },
+            {
+                "flags": "--format R16G16B16A16_SFLOAT input/exr/basic_RGB_HALF_HDR_16x16.exr",
+                "out": "RGB_HALF_straight",
+                "golden": "RGB_HALF_straight",
+                "err": "empty"
+            },
+            {
+                "flags": "--format R32G32B32A32_SFLOAT input/exr/basic_Y_FLOAT_HDR_16x16.exr",
+                "out": "Y_FLOAT_straight",
+                "golden": "Y_FLOAT_straight",
+                "err": "empty"
+            },
+            {
+                "flags": "--layers 2 --format R16G16B16A16_SFLOAT --premultiply-alpha input/exr/basic_RGBA_HALF_HDR_16x16.exr input/exr/basic_RGB_HALF_HDR_16x16.exr",
+                "out": "layers_mixed_premultiply",
+                "golden": "layers_mixed_premultiply",
+                "err": "warn_layers_mixed"
+            }
+        ]
+    }
+}

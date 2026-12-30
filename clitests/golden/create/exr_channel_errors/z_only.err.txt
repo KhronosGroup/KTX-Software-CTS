@@ -1,0 +1,1 @@
+ktx create fatal: EXR load error: File contains no recognized channels (expected R, G, B, A, Y, or Y and A).
