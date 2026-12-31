@@ -28,6 +28,10 @@ Usage:
       --cubemap                 Create a cubemap texture. If not set the texture will be a 2D or 3D 
                                 texture.
       --raw                     Create from raw image data.
+      --no-warn-on-large-textures
+                                Disable the warning about base-level texture dimensions exceeding 
+                                16384 texels. Only use when knowingly processing very large 
+                                textures.
       --width [0-9]+            Base level width in pixels. Required with --raw. For non-raw, if 
                                 not set, the image width is used otherwise the image is resampled 
                                 to this width and any provided mip levels are resampled 
