@@ -1,0 +1,1 @@
+ktx create fatal: EXR load error: Luminance/chroma (Y, RY, BY) images are not supported.

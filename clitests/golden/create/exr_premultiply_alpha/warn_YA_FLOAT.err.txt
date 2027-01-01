@@ -1,0 +1,1 @@
+ktx create warning: Input file "input/exr/basic_YA_FLOAT_HDR_16x16.exr" is already premultiplied; ignoring --premultiply-alpha.

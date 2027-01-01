@@ -1,0 +1,32 @@
+{
+    "description": "Test create with EXR single-channel luminance (Y) and luminance-alpha (Y, A) inputs.",
+    "command": "ktx create --testrun --format ${subcase[format]} input/exr/${subcase[file]}.exr output/create/exr_luminance/${subcase[format]}_${subcase[file]}.ktx2",
+    "status": 0,
+    "stderr": "golden/create/exr_luminance/empty.err.txt",
+    "outputs": {
+        "output/create/exr_luminance/${subcase[format]}_${subcase[file]}.ktx2": "golden/create/exr_luminance/${subcase[format]}_${subcase[file]}.ktx2"
+    },
+    "args": {
+        "subcase": [
+            { "format": "R16_SFLOAT", "file": "basic_Y_HALF_HDR_16x16" },
+            { "format": "R16G16_SFLOAT", "file": "basic_Y_HALF_HDR_16x16" },
+            { "format": "R16G16B16_SFLOAT", "file": "basic_Y_HALF_HDR_16x16" },
+            { "format": "R16G16B16A16_SFLOAT", "file": "basic_Y_HALF_HDR_16x16" },
+            { "format": "R32_SFLOAT", "file": "basic_Y_FLOAT_HDR_16x16" },
+            { "format": "R32G32B32_SFLOAT", "file": "basic_Y_FLOAT_HDR_16x16" },
+            { "format": "R32G32B32A32_SFLOAT", "file": "basic_Y_FLOAT_HDR_16x16" },
+            { "format": "R32_UINT", "file": "basic_Y_UINT_16x16" },
+            { "format": "R32G32B32A32_UINT", "file": "basic_Y_UINT_16x16" },
+
+            { "format": "R16_SFLOAT", "file": "basic_YA_HALF_HDR_16x16" },
+            { "format": "R16G16_SFLOAT", "file": "basic_YA_HALF_HDR_16x16" },
+            { "format": "R16G16B16_SFLOAT", "file": "basic_YA_HALF_HDR_16x16" },
+            { "format": "R16G16B16A16_SFLOAT", "file": "basic_YA_HALF_HDR_16x16" },
+            { "format": "R32_SFLOAT", "file": "basic_YA_FLOAT_HDR_16x16" },
+            { "format": "R32G32B32A32_SFLOAT", "file": "basic_YA_FLOAT_HDR_16x16" },
+            { "format": "R32_UINT", "file": "basic_YA_UINT_16x16" },
+            { "format": "R32G32B32A32_UINT", "file": "basic_YA_UINT_16x16" },
+            { "format": "R16G16B16A16_SFLOAT", "file": "tiled_YA_HALF_10x6" }
+        ]
+    }
+}
