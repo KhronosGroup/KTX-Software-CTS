@@ -300,6 +300,7 @@ set(CASELIST
     tests/create/fewer_components_png.json
     tests/create/generate_mipmap.json
     tests/create/help.json
+    tests/create/large_texture_warning.json
     tests/create/image_slices.json
     tests/create/image_slices_list_names.json
     tests/create/image_slices_list_paths.json
@@ -491,7 +492,7 @@ endif()
 #   tests/create/encode_uastc_hdr6x6i_params.json --select "{'id': 'level_12', 'tolerance': '1.00', 'args': '--uastc-hdr-6x6i-level 12'}" --subcase "R16G16B16_SFLOAT"
 # This is yet to be investigated.
 #
-#cmake_print_variables(CMAKE_CXX_COMPILER_ID CMAKE_CXX_COMPILER_FRONTEND_VARIANT CPU_ARCHITECTURE)
+#ktx_print_variables(CMAKE_CXX_COMPILER_ID CMAKE_CXX_COMPILER_FRONTEND_VARIANT CPU_ARCHITECTURE)
 if((CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
     AND CPU_ARCHITECTURE STREQUAL "arm64")
     set(primary_platform ON)
